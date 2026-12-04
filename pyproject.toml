@@ -1,0 +1,5 @@
+[project]
+name = "term_colors_cie16"
+version = "0.0.0"
+dependencies = ["numpy", "colour-science"]
+scripts.term_colors_cie16 = "main:main"
