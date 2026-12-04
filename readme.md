@@ -2,9 +2,9 @@
 
 The colors are optimized as (bright|dark) as possible within sRGB color space while maintaining the chroma M = 100/3.  They keep good readability even when using transparency or wallpaper as a background.
 
-![Screenshot](examples/screenshot.png)
+<img src="examples/screenshot.png" width="192">
 
-# Values
+## Values
 
 ```
 Light mode:
@@ -44,6 +44,6 @@ e4b3e5
 ffffff
 ```
 
-# Notes
+## Notes
 
-It is highly recommended to use gamma corrected rendering on terminals (and wayland compositors when using transparency). Set `"[main] gamma-correct-blending = yes"` on foot and `"WLR_RENDERER=vulkan"` on sway for instance.
+It is highly recommended to use gamma corrected rendering on terminals (and wayland compositors when using transparency). Set `[main] gamma-correct-blending = yes` on foot and `WLR_RENDERER=vulkan` on sway for instance.
