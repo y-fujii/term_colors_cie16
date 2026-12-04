@@ -4,6 +4,8 @@ The colors are optimized as (bright|dark) as possible within sRGB color space wh
 
 <img src="examples/screenshot.png" width="192">
 
+Font: [Iosevka Curly](https://github.com/be5invis/iosevka)
+
 ## Values
 
 ```
@@ -46,4 +48,4 @@ ffffff
 
 ## Notes
 
-It is highly recommended to use gamma corrected rendering on terminals (and wayland compositors when using transparency). Set `[main] gamma-correct-blending = yes` on foot and `WLR_RENDERER=vulkan` on sway for instance.
+It is highly recommended to use gamma corrected rendering on both terminals and wayland compositors. Set `[main] gamma-correct-blending = yes` on [foot](https://codeberg.org/dnkl/foot) and `WLR_RENDERER=vulkan` on [sway](https://swaywm.org/) for instance.
