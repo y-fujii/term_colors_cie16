@@ -1,6 +1,6 @@
 # 16 terminal colors using CIECAM16 color appearance model
 
-The colors are optimized as (bright|dark) as possible within sRGB color space while maintaining the chroma M = 100/3.  They keep good readability even when using transparency or wallpaper as a background.
+The colors are optimized as (bright|dark) as possible within sRGB color space while maintaining the chroma M = 100/3.  It keeps good readability even when using transparency or wallpaper as a background.
 
 <img src="examples/screenshot.png" width="192">
 
