@@ -25,9 +25,8 @@ def map_gamut(rgb):
 
 def cam16_jmh_to_srgb(j, m, h, **kws):
     xyz_w = 100.0 * colour.xy_to_XYZ(colour.CCS_ILLUMINANTS["CIE 1931 2 Degree Standard Observer"]["D65"])
-    xyz_c = colour.CIECAM16_to_XYZ(colour.CAM_Specification_CIECAM16(J = j, M = m, h = h), xyz_w, **kws) / 100.0
-    xyz_n = colour.CIECAM16_to_XYZ(colour.CAM_Specification_CIECAM16(J = 100.0, M = 0.0, h = 0.0), xyz_w, **kws) / 100.0
-    return colour.XYZ_to_sRGB(xyz_c, illuminant = colour.XYZ_to_xy(xyz_n), apply_cctf_encoding = False)
+    xyz_c = colour.CIECAM16_to_XYZ(colour.CAM_Specification_CIECAM16(J = j, M = m, h = h), xyz_w, **kws)
+    return colour.XYZ_to_sRGB(xyz_c / 100.0, apply_cctf_encoding = False)
 
 def print_srgb(rgb):
     assert all(0.0 <= e and e <= 1.0 for e in rgb)
@@ -59,13 +58,13 @@ def main():
     #L_A = 0.2 * 64.0 / math.pi
     delta = 100.0 / 3.0
 
-    params = {"L_A": 50.0, "Y_b": 100.0}
+    params = {"discount_illuminant": True, "L_A": 50.0, "Y_b": 100.0}
     _, j = bisect(0.0, 50.0, lambda j: test_colors(j, delta, **params))
     print_term_colors(j, delta, delta, **params)
 
     print()
 
-    params = {"L_A": 50.0, "Y_b": 5.0}
+    params = {"discount_illuminant": True, "L_A": 50.0, "Y_b": 5.0}
     _, j = bisect(100.0, 50.0, lambda j: test_colors(j, delta, **params))
     print_term_colors(j, delta, 100.0 - delta, **params)
 
